@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NavFun - Ultimate Gaming Zone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#1e0033,#001f3f,#003300,#33001e);
+    background-size:400% 400%;
+    animation: bg 12s ease infinite;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+}
+
+.logo{
+    font-size:32px;
+    background: linear-gradient(90deg,#ff00cc,#00ffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.auth-buttons button{
+    margin-left:10px;
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    background:linear-gradient(90deg,#ff00cc,#00ffff);
+    color:white;
+    transition:0.3s;
+}
+
+.auth-buttons button:hover{
+    transform:scale(1.1);
+}
+
+.hero{
+    text-align:center;
+    padding:60px;
+}
+
+.hero h1{
+    font-size:45px;
+    background: linear-gradient(90deg,#ff0080,#00ffff,#00ff88);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.game-card{
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    backdrop-filter:blur(12px);
+    transition:0.4s;
+}
+
+.game-card:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 25px #00ffff;
+}
+
+.game-card h3{
+    margin-bottom:15px;
+}
+
+.play-btn{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#ff00cc,#00ffff);
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.play-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ff00cc;
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#111;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    position:relative;
+}
+
+.popup-content input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+.popup-content button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(90deg,#ff00cc,#00ffff);
+    color:white;
+    cursor:pointer;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 NavFun</div>
+    <div class="auth-buttons">
+        <button onclick="openLogin()">Login</button>
+        <button onclick="openSignup()">Sign Up</button>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Welcome to NavFun</h1>
+    <p>Play. Compete. Win 🚀</p>
+</section>
+
+<section class="games">
+
+    <div class="game-card">
+        <h3>🔥 Racing Thunder</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>⚡ Speed Runner</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>🎯 Target Master</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>🏆 Battle Arena</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>🚀 Space Shooter</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>🧠 Brain Challenge</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>👻 Ghost Escape</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+        <h3>🔥 Mega Adventure</h3>
+        <button class="play-btn">Play Now</button>
+    </div>
+
+</section>
+
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginPopup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">✖</span>
+        <h2>Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- SIGNUP POPUP -->
+<div class="popup" id="signupPopup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">✖</span>
+        <h2>Sign Up</h2>
+        <input type="text" id="signupUser" placeholder="Username">
+        <input type="password" id="signupPass" placeholder="Password">
+        <button onclick="signup()">Create Account</button>
+    </div>
+</div>
+
+<script>
+function openLogin(){
+    document.getElementById("loginPopup").style.display="flex";
+}
+
+function openSignup(){
+    document.getElementById("signupPopup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("loginPopup").style.display="none";
+    document.getElementById("signupPopup").style.display="none";
+}
+
+function signup(){
+    let user=document.getElementById("signupUser").value;
+    let pass=document.getElementById("signupPass").value;
+    localStorage.setItem(user,pass);
+    alert("Account Created Successfully!");
+    closePopup();
+}
+
+function login(){
+    let user=document.getElementById("loginUser").value;
+    let pass=document.getElementById("loginPass").value;
+    let storedPass=localStorage.getItem(user);
+
+    if(storedPass===pass){
+        alert("Login Successful! Welcome "+user);
+        closePopup();
+    }else{
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+</body>
+</html>
